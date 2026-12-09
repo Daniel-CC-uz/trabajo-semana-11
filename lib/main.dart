@@ -1,18 +1,24 @@
 import 'package:flutter/material.dart';
-import 'package:uni/Presentacion/screens/carvajal_screen.dart';
+import 'package:uni/config/theme/app_theme.dart';
+import 'package:uni/presentacion/chat/chat_screen.dart';
 
-void main() {
-  runApp(const MyApp());
-}
+//import 'package:uni/presentacion/chat/login.dart';
+
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      title: 'Material App',
       debugShowCheckedModeBanner: false,
-      home: CarvajalScreen(),
+      // theme: es la "ropa" de la app (colores). Viene de AppTheme.
+      theme: AppTheme(selectedColor: 6).theme(),
+      // home: es la primera PANTALLA. Tiene que ser un Widget.
+      home: const ChatScreen(),
+      //home: const LoginScreen(),
     );
   }
 }
